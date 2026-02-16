@@ -1,0 +1,64 @@
+<div class="medical-records-container">
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="loading()">
+        <div class="spinner"></div>
+        <p>Loading patient records...</p>
+    </div>
+
+    <!-- Error State -->
+    <div class="error-state" *ngIf="error() && !loading()">
+        <div class="error-icon">⚠️</div>
+        <h3>Error</h3>
+        <p>{{ error() }}</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content" *ngIf="!loading() && !error() && patient()">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Medical Records</h1>
+            <p class="subtitle">Comprehensive patient health information</p>
+        </div>
+
+        <!-- Patient Info Card -->
+        <div class="patient-section">
+            <app-patient-info-card [patient]="patient()"></app-patient-info-card>
+        </div>
+
+        <!-- Vital Signs -->
+        <div class="vitals-section">
+            <app-vital-signs-chart [vitalSigns]="vitalSigns()"></app-vital-signs-chart>
+        </div>
+
+        <!-- Tabbed Content -->
+        <div class="tabbed-section">
+            <div class="tabs">
+                <button class="tab-button" [class.active]="activeTab() === 'history'" (click)="setActiveTab('history')">
+                    Medical History
+                </button>
+                <button class="tab-button" [class.active]="activeTab() === 'prescriptions'"
+                    (click)="setActiveTab('prescriptions')">
+                    Prescriptions
+                </button>
+                <button class="tab-button" [class.active]="activeTab() === 'lab-reports'"
+                    (click)="setActiveTab('lab-reports')">
+                    Lab Reports
+                </button>
+            </div>
+
+            <div class="tab-content">
+                <div *ngIf="activeTab() === 'history'" class="tab-panel">
+                    <app-medical-history-timeline [history]="medicalHistory()"></app-medical-history-timeline>
+                </div>
+
+                <div *ngIf="activeTab() === 'prescriptions'" class="tab-panel">
+                    <app-prescription-list [prescriptions]="prescriptions()"></app-prescription-list>
+                </div>
+
+                <div *ngIf="activeTab() === 'lab-reports'" class="tab-panel">
+                    <app-lab-reports [labReports]="labReports()"></app-lab-reports>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

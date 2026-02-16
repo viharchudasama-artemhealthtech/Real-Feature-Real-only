@@ -1,0 +1,158 @@
+.vital-signs-container {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+    margin: 0 0 24px 0;
+    color: #1f2937;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.vitals-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.vitals-date {
+    color: #1f2937;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.recorded-by {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.vital-card {
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-left: 4px solid #e5e7eb;
+    transition: transform 0.2s;
+}
+
+.vital-card:hover {
+    transform: translateY(-2px);
+}
+
+.status-normal {
+    border-left-color: #10b981;
+    background: #ecfdf5;
+}
+
+.status-elevated {
+    border-left-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.status-high-stage1,
+.status-high {
+    border-left-color: #f97316;
+    background: #fff7ed;
+}
+
+.status-high-stage2,
+.status-critical {
+    border-left-color: #ef4444;
+    background: #fef2f2;
+}
+
+.status-low {
+    border-left-color: #3b82f6;
+    background: #eff6ff;
+}
+
+.vital-icon {
+    font-size: 32px;
+}
+
+.vital-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.vital-label {
+    color: #6b7280;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.vital-value {
+    color: #1f2937;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.vital-unit {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.vitals-history {
+    background: #f9fafb;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.vitals-history h4 {
+    margin: 0 0 12px 0;
+    color: #1f2937;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-item {
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+
+.history-date {
+    color: #6b7280;
+    font-weight: 600;
+    min-width: 80px;
+}
+
+.history-bp,
+.history-hr,
+.history-temp {
+    color: #4b5563;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #9ca3af;
+}

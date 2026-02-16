@@ -1,0 +1,113 @@
+<div class="vital-signs-container">
+    <h3 class="section-title">Vital Signs</h3>
+
+    <div class="vitals-display" *ngIf="latestVitals">
+        <div class="vitals-header">
+            <span class="vitals-date">Latest: {{ latestVitals.recordedDate | dateFormat:'long' }}</span>
+            <span class="recorded-by">Recorded by: {{ latestVitals.recordedBy }}</span>
+        </div>
+
+        <div class="vitals-grid">
+            <!-- Blood Pressure -->
+            <div class="vital-card"
+                [ngClass]="'status-' + getBPStatus(latestVitals.bloodPressureSystolic, latestVitals.bloodPressureDiastolic)">
+                <div class="vital-icon">🩺</div>
+                <div class="vital-info">
+                    <span class="vital-label">Blood Pressure</span>
+                    <span class="vital-value">
+                        {{ latestVitals.bloodPressureSystolic }}/{{ latestVitals.bloodPressureDiastolic }}
+                    </span>
+                    <span class="vital-unit">mmHg</span>
+                </div>
+            </div>
+
+            <!-- Heart Rate -->
+            <div class="vital-card" [ngClass]="'status-' + getHeartRateStatus(latestVitals.heartRate)">
+                <div class="vital-icon">❤️</div>
+                <div class="vital-info">
+                    <span class="vital-label">Heart Rate</span>
+                    <span class="vital-value">{{ latestVitals.heartRate }}</span>
+                    <span class="vital-unit">bpm</span>
+                </div>
+            </div>
+
+            <!-- Temperature -->
+            <div class="vital-card" [ngClass]="'status-' + getTempStatus(latestVitals.temperature)">
+                <div class="vital-icon">🌡️</div>
+                <div class="vital-info">
+                    <span class="vital-label">Temperature</span>
+                    <span class="vital-value">{{ latestVitals.temperature }}</span>
+                    <span class="vital-unit">°C</span>
+                </div>
+            </div>
+
+            <!-- Respiratory Rate -->
+            <div class="vital-card status-normal">
+                <div class="vital-icon">🫁</div>
+                <div class="vital-info">
+                    <span class="vital-label">Respiratory Rate</span>
+                    <span class="vital-value">{{ latestVitals.respiratoryRate }}</span>
+                    <span class="vital-unit">breaths/min</span>
+                </div>
+            </div>
+
+            <!-- Oxygen Saturation -->
+            <div class="vital-card" [ngClass]="'status-' + getOxygenStatus(latestVitals.oxygenSaturation)">
+                <div class="vital-icon">💨</div>
+                <div class="vital-info">
+                    <span class="vital-label">Oxygen Saturation</span>
+                    <span class="vital-value">{{ latestVitals.oxygenSaturation }}</span>
+                    <span class="vital-unit">%</span>
+                </div>
+            </div>
+
+            <!-- Weight -->
+            <div class="vital-card status-normal">
+                <div class="vital-icon">⚖️</div>
+                <div class="vital-info">
+                    <span class="vital-label">Weight</span>
+                    <span class="vital-value">{{ latestVitals.weight }}</span>
+                    <span class="vital-unit">kg</span>
+                </div>
+            </div>
+
+            <!-- Height -->
+            <div class="vital-card status-normal">
+                <div class="vital-icon">📏</div>
+                <div class="vital-info">
+                    <span class="vital-label">Height</span>
+                    <span class="vital-value">{{ latestVitals.height }}</span>
+                    <span class="vital-unit">cm</span>
+                </div>
+            </div>
+
+            <!-- BMI -->
+            <div class="vital-card status-normal" *ngIf="latestVitals.bmi">
+                <div class="vital-icon">📊</div>
+                <div class="vital-info">
+                    <span class="vital-label">BMI</span>
+                    <span class="vital-value">{{ latestVitals.bmi }}</span>
+                    <span class="vital-unit">kg/m²</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historical Vitals -->
+        <div class="vitals-history" *ngIf="vitalSigns.length > 1">
+            <h4>Previous Readings</h4>
+            <div class="history-list">
+                <div class="history-item" *ngFor="let vital of vitalSigns.slice(1, 4)">
+                    <span class="history-date">{{ vital.recordedDate | dateFormat:'short' }}</span>
+                    <span class="history-bp">BP: {{ vital.bloodPressureSystolic }}/{{ vital.bloodPressureDiastolic
+                        }}</span>
+                    <span class="history-hr">HR: {{ vital.heartRate }}</span>
+                    <span class="history-temp">Temp: {{ vital.temperature }}°C</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-state" *ngIf="!latestVitals">
+        <p>No vital signs recorded</p>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="timeline-container">
+    <h3 class="section-title">Medical History</h3>
+
+    <div class="timeline" *ngIf="history.length > 0">
+        <div class="timeline-item" *ngFor="let entry of history">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-header">
+                    <span class="visit-type-badge" [class]="'badge-' + entry.visitType.toLowerCase()">
+                        {{ entry.visitType }}
+                    </span>
+                    <span class="timeline-date">{{ entry.date | dateFormat:'long' }}</span>
+                </div>
+
+                <h4 class="diagnosis">{{ entry.diagnosis }}</h4>
+
+                <div class="symptoms" *ngIf="entry.symptoms.length > 0">
+                    <strong>Symptoms:</strong>
+                    <ul>
+                        <li *ngFor="let symptom of entry.symptoms">{{ symptom }}</li>
+                    </ul>
+                </div>
+
+                <div class="treatment">
+                    <strong>Treatment:</strong>
+                    <p>{{ entry.treatment }}</p>
+                </div>
+
+                <div class="doctor-info">
+                    <span class="doctor-name">{{ entry.doctorName }}</span>
+                    <span class="doctor-spec">{{ entry.doctorSpecialization }}</span>
+                </div>
+
+                <div class="notes" *ngIf="entry.notes">
+                    <strong>Notes:</strong>
+                    <p>{{ entry.notes }}</p>
+                </div>
+
+                <div class="follow-up" *ngIf="entry.followUpDate">
+                    <strong>Follow-up:</strong> {{ entry.followUpDate | dateFormat:'long' }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-state" *ngIf="history.length === 0">
+        <p>No medical history available</p>
+    </div>
+</div>

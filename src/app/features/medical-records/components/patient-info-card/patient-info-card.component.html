@@ -1,0 +1,50 @@
+<div class="patient-card" *ngIf="patient">
+    <div class="card-header">
+        <div class="patient-avatar">
+            <span class="avatar-text">{{ patient.firstName.charAt(0) }}{{ patient.lastName.charAt(0) }}</span>
+        </div>
+        <div class="patient-basic-info">
+            <h2 class="patient-name">{{ patient.firstName }} {{ patient.lastName }}</h2>
+            <p class="patient-mrn">MRN: {{ patient.mrn }}</p>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">Age</span>
+                <span class="info-value">{{ patient.age }} years</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Gender</span>
+                <span class="info-value">{{ patient.gender }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Blood Group</span>
+                <span class="info-value blood-group">{{ patient.bloodGroup }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Contact</span>
+                <span class="info-value">{{ patient.contactNumber }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Email</span>
+                <span class="info-value">{{ patient.email }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Address</span>
+                <span class="info-value">{{ patient.address.city }}, {{ patient.address.state }}</span>
+            </div>
+        </div>
+
+        <div class="emergency-contact">
+            <h4>Emergency Contact</h4>
+            <p><strong>{{ patient.emergencyContact.name }}</strong> ({{ patient.emergencyContact.relationship }})</p>
+            <p>{{ patient.emergencyContact.phoneNumber }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="patient-card-empty" *ngIf="!patient">
+    <p>No patient information available</p>
+</div>

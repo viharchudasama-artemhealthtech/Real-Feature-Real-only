@@ -1,0 +1,72 @@
+<div class="lab-reports-container">
+    <h3 class="section-title">Laboratory Reports</h3>
+
+    <div class="reports-list" *ngIf="labReports.length > 0">
+        <div class="report-card" *ngFor="let report of labReports">
+            <div class="report-header">
+                <div class="report-info">
+                    <h4 class="report-type">{{ report.reportType }}</h4>
+                    <span class="report-date">{{ report.reportDate | dateFormat:'long' }}</span>
+                </div>
+                <span class="status-badge" [ngClass]="report.status | statusBadge">
+                    {{ report.status }}
+                </span>
+            </div>
+
+            <div class="ordered-by">
+                <strong>Ordered by:</strong> {{ report.orderedBy }}
+            </div>
+
+            <div class="tests-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test Name</th>
+                            <th>Result</th>
+                            <th>Normal Range</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let test of report.tests" [ngClass]="'status-' + test.status.toLowerCase()">
+                            <td class="test-name">{{ test.testName }}</td>
+                            <td class="test-result">
+                                {{ test.result }} <span class="test-unit">{{ test.unit }}</span>
+                            </td>
+                            <td class="test-range">{{ test.normalRange }}</td>
+                            <td>
+                                <span class="test-status-badge" [ngClass]="test.status | statusBadge">
+                                    {{ test.status }}
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="test-remarks" *ngFor="let test of report.tests">
+                <div *ngIf="test.remarks" class="remark-item">
+                    <strong>{{ test.testName }}:</strong> {{ test.remarks }}
+                </div>
+            </div>
+
+            <div class="report-footer" *ngIf="report.reviewedBy">
+                <div class="reviewed-info">
+                    <strong>Reviewed by:</strong> {{ report.reviewedBy }}
+                    <span class="review-date" *ngIf="report.reviewDate">
+                        on {{ report.reviewDate | dateFormat:'long' }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="report-notes" *ngIf="report.notes">
+                <strong>Notes:</strong>
+                <p>{{ report.notes }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-state" *ngIf="labReports.length === 0">
+        <p>No lab reports available</p>
+    </div>
+</div>
